@@ -2,7 +2,7 @@
 
 Software Engineering PBL Project (Batch CS25-A, Semester 3)  
 **Instructor:** Mr. Naveed Yousuf  
-**Built by:** Team Lead Javeria & Warda
+**Built by:** Javeria, Warda, Laheem, Hassan Amer
 
 ## Modules
 - `index.html`: student portal (email ending in edu.pk). Demo: javeria@nutech.edu.pk / password123
