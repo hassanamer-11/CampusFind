@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFind Admin</title><link rel="stylesheet" href="styles.css"></head><body>
+<header class="topbar"><div class="container topbar-inner"><div class="brand"><div class="brand-mark">CF</div><div><h1>CampusFind Admin</h1><p>Campus security portal</p></div></div>
+<div class="topbar-actions"><button class="btn btn-ghost" id="btnTheme" aria-label="Switch dark or light mode">◐ Theme</button><a class="toplink" href="index.html">Student portal</a><button class="btn btn-ghost hidden" id="btnOut">Sign out</button></div></div></header>
+<main class="container main-content">
+<form id="login" class="panel login"><h3>Admin sign in</h3><div class="form-group"><label>Admin email</label><input id="aEmail" type="email" required placeholder="name@admin.edu.pk"></div><div class="form-group"><label>Password</label><input id="aPass" type="password" required></div><p class="form-error" id="aMsg" role="alert"></p><button class="btn btn-primary btn-block" id="aBtn">Sign in</button></form>
+<div id="dash" class="hidden">
+<div class="stats-grid" id="stats"></div>
+<div class="panel"><h3>Claims to review</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th>Claimant</th><th>Proof</th><th>Status</th><th>Actions</th></tr></thead><tbody id="claims"></tbody></table></div></div>
+<div class="panel"><h3>All reports</h3><input id="search" class="search" type="search" placeholder="Search reports"><div class="table-wrap"><table><thead><tr><th>Photo</th><th>Report</th><th>Reported by</th><th>Status</th><th>Actions</th></tr></thead><tbody id="items"></tbody></table></div></div>
+<button class="btn btn-outline" id="btnExport">Download database</button> <button class="btn btn-outline" id="btnReset">Reset demo data</button></div></main>
+<div id="toast" class="toast hidden" role="status"></div>
+<div class="modal-backdrop hidden" id="editModal"><form class="modal modal-lg" id="edit"><div class="modal-head"><h3>Edit report</h3></div>
+<div class="form-group"><label>Title</label><input id="eTitle" type="text" required></div><div class="form-row"><div class="form-group"><label>Type</label><select id="eType" required>
+              <option value="Lost">Lost Item</option>
+              <option value="Found">Found Item</option>
+            </select></div><div class="form-group"><label>Category</label><select id="eCategory" required>
+              <option value="ID Card">ID Card</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Wallet / Cash">Wallet / Cash</option>
+              <option value="Books / Notes">Books / Notes</option>
+              <option value="Keys">Keys</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Other">Other</option>
+            </select></div><div class="form-group"><label>Location</label><select id="eLocation" required>
+              <option value="CS Department">CS Department</option>
+              <option value="Library">Library</option>
+              <option value="Cafeteria">Cafeteria</option>
+              <option value="Academic Block">Academic Block</option>
+              <option value="Lab">Lab</option>
+              <option value="Auditorium">Auditorium</option>
+              <option value="Parking / Gate">Parking / Gate</option>
+            </select></div><div class="form-group"><label>Date</label><input id="eDate" type="date" required></div><div class="form-group"><label>Contact</label><input id="eContact" type="text" required></div><div class="form-group"><label>Status</label><select id="eStatus"><option>Active</option><option>Claim Pending</option><option>Under Verification</option><option>Claimed</option><option>Archived</option></select></div></div>
+<div class="form-group"><label>Description</label><textarea id="eDescription" rows="3" required></textarea></div><div class="form-group"><label>Replace photo</label><input id="eImage" type="file" accept="image/*"></div>
+<div class="modal-actions"><button type="button" class="btn btn-outline" id="btnCancel">Cancel</button><button class="btn btn-primary">Save changes</button></div></form></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="db.js"></script>
+  <script src="admin.js"></script></body></html>

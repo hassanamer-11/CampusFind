@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind — NUTECH Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CF</div>
+        <div>
+          <h1>CampusFind</h1>
+          <p>NUTECH Lost &amp; Found Portal</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="browse">Browse Items</button>
+        <button class="nav-btn" data-view="my-activity">My Activity</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btnTheme" aria-label="Switch dark or light mode">◐ Theme</button><a class="toplink" href="admin.html">Admin portal</a>
+        <button class="btn btn-primary" id="btnOpenReport">+ Report Item</button>
+        <div class="user-pill" id="userPill">
+          <span id="userLabel">Guest</span>
+          <button class="btn btn-ghost btn-sm" id="btnAuthAction">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero & KPI Stats -->
+    <section class="hero-strip">
+      <div>
+        <h2>Find what you lost. Return what you found.</h2>
+        <p class="muted">Centralized campus portal for reporting, searching, verifying, and reclaiming lost or found items at National University of Technology (NUTECH).</p>
+      </div>
+      <div class="quick"><button class="quick-btn lost" data-report="Lost">I lost something<small>Add details and a photo</small></button><button class="quick-btn found" data-report="Found">I found something<small>Help return it to its owner</small></button></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Portal summary statistics">
+      <div class="stat-card">
+        <span class="stat-label">Total Reports</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card stat-lost">
+        <span class="stat-label">Active Lost</span>
+        <strong class="stat-value" id="statLost">0</strong>
+      </div>
+      <div class="stat-card stat-found">
+        <span class="stat-label">Active Found</span>
+        <strong class="stat-value" id="statFound">0</strong>
+      </div>
+      <div class="stat-card stat-pending">
+        <span class="stat-label">Claims Pending</span>
+        <strong class="stat-value" id="statPending">0</strong>
+      </div>
+      <div class="stat-card stat-returned">
+        <span class="stat-label">Returned / Claimed</span>
+        <strong class="stat-value" id="statClaimed">0</strong>
+      </div>
+    </section>
+
+    <!-- View: Browse Items -->
+    <section id="view-browse" class="view active">
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="Search by item name, description, or building..." aria-label="Search items" />
+        <select id="filterType" aria-label="Filter by type">
+          <option value="all">All Types</option>
+          <option value="Lost">Lost</option>
+          <option value="Found">Found</option>
+        </select>
+        <select id="filterCategory" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="ID Card">ID Card</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Wallet / Cash">Wallet / Cash</option>
+          <option value="Books / Notes">Books / Notes</option>
+          <option value="Keys">Keys</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="filterLocation" aria-label="Filter by location">
+          <option value="all">All Locations</option>
+          <option value="CS Department">CS Department</option>
+          <option value="Library">Library</option>
+          <option value="Cafeteria">Cafeteria</option>
+          <option value="Academic Block">Academic Block</option>
+          <option value="Lab">Lab</option>
+          <option value="Auditorium">Auditorium</option>
+          <option value="Parking / Gate">Parking / Gate</option>
+        </select>
+        <select id="filterStatus" aria-label="Filter by status">
+          <option value="all">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="Claim Pending">Claim Pending</option>
+          <option value="Under Verification">Under Verification</option>
+          <option value="Claimed">Claimed</option>
+          <option value="Archived">Archived</option>
+        </select>
+      </div>
+
+      <div id="itemsGrid" class="items-grid" aria-live="polite"></div>
+      <div id="emptyBrowse" class="empty-state hidden">
+        <h3>No matching items found</h3>
+        <p class="muted">Try clearing one of your filters or submit a new Lost/Found report.</p>
+      </div>
+    </section>
+
+    <!-- View: My Activity -->
+    <section id="view-my-activity" class="view hidden">
+      <div class="section-head">
+        <div>
+          <h2>My Activity</h2>
+          <p class="muted">Track items you have reported and ownership claims you have submitted.</p>
+        </div>
+      </div>
+      <div id="myActivitySignedOut" class="empty-state hidden">
+        <h3>Sign in to view your activity</h3>
+        <p class="muted">Use a student account or demo credentials to track your reports and claims.</p>
+        <button class="btn btn-primary" id="btnActivitySignIn">Sign In</button>
+      </div>
+      <div id="myActivityContent" class="two-col">
+        <div class="panel">
+          <h3>Items I Reported</h3>
+          <div id="myReportsList" class="stack-list"></div>
+        </div>
+        <div class="panel">
+          <h3>My Claim Requests</h3>
+          <div id="myClaimsList" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CampusFind — NUTECH Software Engineering PBL (Batch CS25-A, Semester 3)</span>
+      <span>Built by Team Lead Javeria &amp; Warda</span>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal: Sign In / Register -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Sign In to CampusFind</h3>
+        <button class="icon-close" data-close="authModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="tabLogin">Sign In</button>
+        <button class="tab-btn" id="tabRegister">Register</button>
+      </div>
+      <form id="authForm">
+        <div id="registerNameGroup" class="form-group hidden">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g., Javeria" />
+        </div>
+        <div id="registerRollGroup" class="form-group hidden">
+          <label for="authRoll">Roll No / Staff ID</label>
+          <input type="text" id="authRoll" placeholder="e.g., CS25-A-001" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">University Email</label>
+          <input type="email" id="authEmail" required placeholder="studentid@nutech.edu.pk" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required placeholder="Minimum 6 characters" />
+        </div>
+        <p class="form-error hidden" id="authError"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+      </form>
+      <div class="demo-creds">
+        <p><strong>Quick Demo Accounts:</strong></p>
+        <div class="demo-btn-row">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoStudent">Student (Javeria)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Report Lost / Found Item -->
+  <div class="modal-backdrop hidden" id="reportModal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-head">
+        <h3 id="reportModalTitle">Report Lost or Found Item</h3>
+        <button class="icon-close" data-close="reportModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="reportForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="repType">Report Type *</label>
+            <select id="repType" required>
+              <option value="Lost">Lost Item</option>
+              <option value="Found">Found Item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="repCategory">Category *</label>
+            <select id="repCategory" required>
+              <option value="ID Card">ID Card</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Wallet / Cash">Wallet / Cash</option>
+              <option value="Books / Notes">Books / Notes</option>
+              <option value="Keys">Keys</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="repTitle">Item Title *</label>
+          <input type="text" id="repTitle" required placeholder="e.g., Black Lenovo Laptop Charger (65W)" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="repLocation">Campus Location *</label>
+            <select id="repLocation" required>
+              <option value="CS Department">CS Department</option>
+              <option value="Library">Library</option>
+              <option value="Cafeteria">Cafeteria</option>
+              <option value="Academic Block">Academic Block</option>
+              <option value="Lab">Lab</option>
+              <option value="Auditorium">Auditorium</option>
+              <option value="Parking / Gate">Parking / Gate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="repDate">Date Lost / Found *</label>
+            <input type="date" id="repDate" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="repDescription">Description *</label>
+          <textarea id="repDescription" rows="3" required placeholder="Color, brand, stickers, exact room/floor, or distinguishing details..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="repContact">Contact Phone / Email *</label>
+            <input type="text" id="repContact" required placeholder="e.g., 0300-XXXXXXX or email" />
+          </div>
+          <div class="form-group">
+            <label for="repClue">Ownership Verification Prompt (Optional)</label>
+            <input type="text" id="repClue" placeholder="e.g., What wallpaper is on the lock screen?" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="repImage">Item Photo (Optional)</label>
+          <input type="file" id="repImage" accept="image/*" />
+          <img id="preview" class="detail-img hidden" alt="Selected photo preview" />
+        </div>
+        <p class="form-error hidden" id="reportError"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="reportModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Item Detail & Claim -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-head">
+        <div>
+          <span class="badge" id="detailTypeBadge">Lost</span>
+          <span class="badge badge-status" id="detailStatusBadge">Active</span>
+          <h3 id="detailTitle" style="margin-top: 0.4rem;">Item Title</h3>
+        </div>
+        <button class="icon-close" data-close="detailModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
